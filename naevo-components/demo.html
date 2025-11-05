@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naevo Components Demo</title>
+  <link rel="stylesheet" href="./src/styles/index.css">
+  <style>
+    body {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      font-family: var(--naevo-font-family);
+    }
+
+    .section {
+      margin-bottom: 3rem;
+    }
+
+    .section h2 {
+      color: var(--naevo-color-azure);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--naevo-border-color);
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .demo-item {
+      padding: 1.5rem;
+      background: var(--naevo-bg-secondary);
+      border-radius: var(--naevo-radius-lg);
+    }
+
+    .demo-item h3 {
+      margin: 0 0 1rem 0;
+      font-size: 1.25rem;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .header h1 {
+      font-size: 3rem;
+      margin: 0;
+      color: var(--naevo-color-azure);
+    }
+
+    .header p {
+      font-size: 1.25rem;
+      color: var(--naevo-text-secondary);
+      margin: 1rem 0;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 1000;
+    }
+
+    .example {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body data-theme="light">
+  <div class="theme-toggle">
+    <naevo-button id="theme-toggle" variant="outline">
+      Toggle Theme
+    </naevo-button>
+  </div>
+
+  <div class="header">
+    <h1>Naevo Components</h1>
+    <p>Azure-inspired Web Component Library</p>
+    <naevo-badge variant="primary" size="md">v1.0.0</naevo-badge>
+  </div>
+
+  <div class="section">
+    <h2>Buttons</h2>
+    <div class="example">
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <naevo-button variant="primary">Primary</naevo-button>
+        <naevo-button variant="secondary">Secondary</naevo-button>
+        <naevo-button variant="outline">Outline</naevo-button>
+        <naevo-button variant="ghost">Ghost</naevo-button>
+        <naevo-button variant="link">Link</naevo-button>
+        <naevo-button disabled>Disabled</naevo-button>
+        <naevo-button loading>Loading</naevo-button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Inputs & Forms</h2>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <h3>Text Input</h3>
+        <naevo-input
+          label="Email"
+          type="email"
+          placeholder="your@email.com"
+          helper-text="We'll never share your email"
+        ></naevo-input>
+      </div>
+
+      <div class="demo-item">
+        <h3>Select</h3>
+        <naevo-select label="Choose option">
+          <option value="">Select...</option>
+          <option value="1">Option 1</option>
+          <option value="2">Option 2</option>
+          <option value="3">Option 3</option>
+        </naevo-select>
+      </div>
+
+      <div class="demo-item">
+        <h3>Checkboxes</h3>
+        <naevo-checkbox label="Option 1" checked></naevo-checkbox>
+        <naevo-checkbox label="Option 2"></naevo-checkbox>
+        <naevo-checkbox label="Disabled" disabled></naevo-checkbox>
+      </div>
+
+      <div class="demo-item">
+        <h3>Radio Buttons</h3>
+        <naevo-radio name="demo" value="1" label="Option 1" checked></naevo-radio>
+        <naevo-radio name="demo" value="2" label="Option 2"></naevo-radio>
+        <naevo-radio name="demo" value="3" label="Option 3"></naevo-radio>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Cards</h2>
+    <div class="demo-grid">
+      <naevo-card elevation="md">
+        <div slot="header">Card Title</div>
+        <p>This is a card with elevation and shadow effects.</p>
+      </naevo-card>
+
+      <naevo-card hoverable elevation="md">
+        <div slot="header">Hoverable Card</div>
+        <p>Hover over this card to see the effect!</p>
+      </naevo-card>
+
+      <naevo-card elevation="md">
+        <div slot="header">Card with Footer</div>
+        <p>This card has action buttons in the footer.</p>
+        <div slot="footer" style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+          <naevo-button variant="ghost" size="sm">Cancel</naevo-button>
+          <naevo-button size="sm">Save</naevo-button>
+        </div>
+      </naevo-card>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Alerts</h2>
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+      <naevo-alert status="info" title="Information" closable>
+        This is an informational message.
+      </naevo-alert>
+      <naevo-alert status="success" title="Success" closable>
+        Operation completed successfully!
+      </naevo-alert>
+      <naevo-alert status="warning" title="Warning" closable>
+        Please review before proceeding.
+      </naevo-alert>
+      <naevo-alert status="error" title="Error" closable>
+        An error occurred.
+      </naevo-alert>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Badges & Avatars</h2>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <h3>Badges</h3>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <naevo-badge variant="primary">Primary</naevo-badge>
+          <naevo-badge status="success">Success</naevo-badge>
+          <naevo-badge status="warning">Warning</naevo-badge>
+          <naevo-badge status="error">Error</naevo-badge>
+          <naevo-badge status="info" dot>With Dot</naevo-badge>
+        </div>
+      </div>
+
+      <div class="demo-item">
+        <h3>Avatars</h3>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+          <naevo-avatar size="xs" alt="User"></naevo-avatar>
+          <naevo-avatar size="sm" alt="User"></naevo-avatar>
+          <naevo-avatar size="md" alt="John Doe"></naevo-avatar>
+          <naevo-avatar size="lg" alt="User"></naevo-avatar>
+          <naevo-avatar size="xl" alt="Admin"></naevo-avatar>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Progress & Spinner</h2>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <h3>Progress Bar</h3>
+        <naevo-progress value="75" label="Loading" show-value></naevo-progress>
+        <naevo-progress value="100" status="success" label="Complete" show-value style="margin-top: 1rem;"></naevo-progress>
+      </div>
+
+      <div class="demo-item">
+        <h3>Spinner</h3>
+        <div style="display: flex; gap: 2rem; align-items: center;">
+          <naevo-spinner size="sm"></naevo-spinner>
+          <naevo-spinner size="md"></naevo-spinner>
+          <naevo-spinner size="lg" label="Loading..."></naevo-spinner>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Tabs</h2>
+    <naevo-tabs>
+      <naevo-tab-panel label="Overview" value="overview">
+        <h3>Overview</h3>
+        <p>This is the overview section with general information.</p>
+      </naevo-tab-panel>
+      <naevo-tab-panel label="Details" value="details">
+        <h3>Details</h3>
+        <p>Detailed information goes here.</p>
+      </naevo-tab-panel>
+      <naevo-tab-panel label="Settings" value="settings">
+        <h3>Settings</h3>
+        <p>Configuration options and settings.</p>
+      </naevo-tab-panel>
+    </naevo-tabs>
+  </div>
+
+  <div class="section">
+    <h2>Accordion</h2>
+    <naevo-accordion>
+      <naevo-accordion-item header="What is Naevo?" open>
+        <p>Naevo is a comprehensive web component library inspired by Azure design principles.</p>
+      </naevo-accordion-item>
+      <naevo-accordion-item header="How do I use it?">
+        <p>Simply import the components and use them in your HTML. They work with any framework!</p>
+      </naevo-accordion-item>
+      <naevo-accordion-item header="Is it customizable?">
+        <p>Yes! All components support CSS custom properties for easy theming.</p>
+      </naevo-accordion-item>
+    </naevo-accordion>
+  </div>
+
+  <div class="section">
+    <h2>Carousel</h2>
+    <naevo-carousel autoplay interval="4000">
+      <div style="display: flex; align-items: center; justify-content: center; height: 300px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-size: 2rem; font-weight: bold; border-radius: var(--naevo-radius-lg);">
+        Slide 1
+      </div>
+      <div style="display: flex; align-items: center; justify-content: center; height: 300px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; font-size: 2rem; font-weight: bold; border-radius: var(--naevo-radius-lg);">
+        Slide 2
+      </div>
+      <div style="display: flex; align-items: center; justify-content: center; height: 300px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; font-size: 2rem; font-weight: bold; border-radius: var(--naevo-radius-lg);">
+        Slide 3
+      </div>
+    </naevo-carousel>
+  </div>
+
+  <div class="section">
+    <h2>Gallery</h2>
+    <naevo-gallery columns="4">
+      <div style="aspect-ratio: 1; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: bold;">1</div>
+      <div style="aspect-ratio: 1; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: bold;">2</div>
+      <div style="aspect-ratio: 1; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: bold;">3</div>
+      <div style="aspect-ratio: 1; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: bold;">4</div>
+      <div style="aspect-ratio: 1; background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: bold;">5</div>
+      <div style="aspect-ratio: 1; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: bold;">6</div>
+      <div style="aspect-ratio: 1; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: bold;">7</div>
+      <div style="aspect-ratio: 1; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: bold;">8</div>
+    </naevo-gallery>
+  </div>
+
+  <script type="module">
+    // Import all components
+    import './src/index.js';
+
+    // Theme toggle functionality
+    const themeToggle = document.getElementById('theme-toggle');
+    const body = document.body;
+
+    themeToggle.addEventListener('naevo-click', () => {
+      const currentTheme = body.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      body.setAttribute('data-theme', newTheme);
+    });
+
+    // Add event listeners to demonstrate interactivity
+    document.querySelectorAll('naevo-button').forEach(button => {
+      if (!button.id) {
+        button.addEventListener('naevo-click', () => {
+          console.log('Button clicked!');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

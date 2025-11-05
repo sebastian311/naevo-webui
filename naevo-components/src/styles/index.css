@@ -1,0 +1,153 @@
+/* Naevo Web Components - Base Styles */
+
+:root {
+  /* Primary Colors */
+  --naevo-color-azure: #0078d4;
+  --naevo-color-azure-light: #50a0e6;
+  --naevo-color-azure-dark: #005a9e;
+  --naevo-color-azure-darker: #004578;
+
+  /* Neutral Colors */
+  --naevo-color-white: #ffffff;
+  --naevo-color-gray-50: #fafafa;
+  --naevo-color-gray-100: #f5f5f5;
+  --naevo-color-gray-200: #eeeeee;
+  --naevo-color-gray-300: #e0e0e0;
+  --naevo-color-gray-400: #bdbdbd;
+  --naevo-color-gray-500: #9e9e9e;
+  --naevo-color-gray-600: #757575;
+  --naevo-color-gray-700: #616161;
+  --naevo-color-gray-800: #424242;
+  --naevo-color-gray-900: #212121;
+  --naevo-color-black: #000000;
+
+  /* Semantic Colors */
+  --naevo-color-success: #107c10;
+  --naevo-color-success-light: #5eb85e;
+  --naevo-color-warning: #ff8c00;
+  --naevo-color-warning-light: #ffb347;
+  --naevo-color-error: #d13438;
+  --naevo-color-error-light: #e56d70;
+  --naevo-color-info: #00b7c3;
+  --naevo-color-info-light: #5dd5dc;
+
+  /* Light Theme Variables */
+  --naevo-bg-primary: var(--naevo-color-white);
+  --naevo-bg-secondary: var(--naevo-color-gray-50);
+  --naevo-bg-tertiary: var(--naevo-color-gray-100);
+  --naevo-bg-hover: var(--naevo-color-gray-200);
+  --naevo-bg-active: var(--naevo-color-gray-300);
+
+  --naevo-text-primary: var(--naevo-color-gray-900);
+  --naevo-text-secondary: var(--naevo-color-gray-700);
+  --naevo-text-tertiary: var(--naevo-color-gray-500);
+  --naevo-text-disabled: var(--naevo-color-gray-400);
+  --naevo-text-inverse: var(--naevo-color-white);
+
+  --naevo-border-color: var(--naevo-color-gray-300);
+  --naevo-border-color-hover: var(--naevo-color-gray-400);
+  --naevo-border-color-focus: var(--naevo-color-azure);
+
+  --naevo-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --naevo-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --naevo-shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.15);
+  --naevo-shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.2);
+
+  /* Typography */
+  --naevo-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --naevo-font-family-mono: 'Consolas', 'Monaco', 'Courier New', monospace;
+
+  --naevo-font-size-xs: 0.75rem;
+  --naevo-font-size-sm: 0.875rem;
+  --naevo-font-size-base: 1rem;
+  --naevo-font-size-lg: 1.125rem;
+  --naevo-font-size-xl: 1.25rem;
+  --naevo-font-size-2xl: 1.5rem;
+  --naevo-font-size-3xl: 1.875rem;
+
+  --naevo-font-weight-normal: 400;
+  --naevo-font-weight-medium: 500;
+  --naevo-font-weight-semibold: 600;
+  --naevo-font-weight-bold: 700;
+
+  --naevo-line-height-tight: 1.25;
+  --naevo-line-height-normal: 1.5;
+  --naevo-line-height-relaxed: 1.75;
+
+  /* Spacing */
+  --naevo-spacing-xs: 0.25rem;
+  --naevo-spacing-sm: 0.5rem;
+  --naevo-spacing-md: 1rem;
+  --naevo-spacing-lg: 1.5rem;
+  --naevo-spacing-xl: 2rem;
+  --naevo-spacing-2xl: 3rem;
+
+  /* Border Radius */
+  --naevo-radius-sm: 0.125rem;
+  --naevo-radius-md: 0.25rem;
+  --naevo-radius-lg: 0.5rem;
+  --naevo-radius-xl: 1rem;
+  --naevo-radius-full: 9999px;
+
+  /* Transitions */
+  --naevo-transition-fast: 150ms ease-in-out;
+  --naevo-transition-base: 250ms ease-in-out;
+  --naevo-transition-slow: 350ms ease-in-out;
+
+  /* Z-Index */
+  --naevo-z-dropdown: 1000;
+  --naevo-z-modal: 1050;
+  --naevo-z-toast: 1100;
+  --naevo-z-tooltip: 1200;
+}
+
+/* Dark Theme */
+[data-theme='dark'] {
+  --naevo-color-azure: #4a9eff;
+  --naevo-color-azure-light: #80b8ff;
+  --naevo-color-azure-dark: #2d82e6;
+
+  --naevo-bg-primary: var(--naevo-color-gray-900);
+  --naevo-bg-secondary: var(--naevo-color-gray-800);
+  --naevo-bg-tertiary: var(--naevo-color-gray-700);
+  --naevo-bg-hover: var(--naevo-color-gray-600);
+  --naevo-bg-active: var(--naevo-color-gray-500);
+
+  --naevo-text-primary: var(--naevo-color-gray-50);
+  --naevo-text-secondary: var(--naevo-color-gray-300);
+  --naevo-text-tertiary: var(--naevo-color-gray-400);
+  --naevo-text-disabled: var(--naevo-color-gray-600);
+  --naevo-text-inverse: var(--naevo-color-gray-900);
+
+  --naevo-border-color: var(--naevo-color-gray-700);
+  --naevo-border-color-hover: var(--naevo-color-gray-600);
+  --naevo-border-color-focus: var(--naevo-color-azure);
+
+  --naevo-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --naevo-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --naevo-shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --naevo-shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.6);
+
+  --naevo-color-success: #5eb85e;
+  --naevo-color-warning: #ffb347;
+  --naevo-color-error: #e56d70;
+  --naevo-color-info: #5dd5dc;
+}
+
+/* Base styles for all naevo components */
+* {
+  box-sizing: border-box;
+}
+
+body[data-theme] {
+  background-color: var(--naevo-bg-primary);
+  color: var(--naevo-text-primary);
+  font-family: var(--naevo-font-family);
+  transition: background-color var(--naevo-transition-base), color var(--naevo-transition-base);
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--naevo-border-color-focus);
+  outline-offset: 2px;
+}
